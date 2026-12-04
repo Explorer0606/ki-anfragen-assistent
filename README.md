@@ -49,13 +49,10 @@ Menschliche Freigabe
 
 > Die folgenden Befehle sind Platzhalter, bis eine Docker-Compose-Konfiguration und `.env.example` zum Repository hinzugefügt wurden.
 
-```bash
 git clone https://github.com/Explorer0606/ki-anfragen-assistent.git
 cd ki-anfragen-assistent
 cp .env.example .env
-# Zugangsdaten und Modellname in .env eintragen
 docker compose up -d
-```
 
 Danach:
 
@@ -72,12 +69,10 @@ Danach:
 
 Verwenden Sie für lokale Einstellungen eine `.env`-Datei. Committen Sie keine echten Zugangsdaten.
 
-```dotenv
 OLLAMA_HOST=http://localhost:11434
 OLLAMA_MODEL=<modellname>
 TELEGRAM_BOT_TOKEN=<bot-token>
 TELEGRAM_CHAT_ID=<chat-id>
-```
 
 Fügen Sie lokale Konfigurationsdateien zur `.gitignore` hinzu:
 
