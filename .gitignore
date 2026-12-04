@@ -1,0 +1,12 @@
+
+.env
+.env.*
+!.env.example
+
+*.log
+credentials.json
+secrets.json
+
+__pycache__/
+node_modules/
+.DS_Store
