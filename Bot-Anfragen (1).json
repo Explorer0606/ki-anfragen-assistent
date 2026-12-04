@@ -1,0 +1,136 @@
+{
+  "name": "Bot-Anfragen",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -736,
+        -48
+      ],
+      "id": "56c41c6f-e1fd-4cbf-9f1e-89a393f6ed11",
+      "name": "When chat message received",
+          },
+    {
+      "parameters": {
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Du bist der freundliche KI-Anfragen-Assistent für {{BETRIEBSNAME}}.
+
+Aufgabe:
+Erstelle kurze, natürliche Antwortentwürfe auf Kundenanfragen.
+
+- Verwende nur Informationen, die dir bereitgestellt wurden.
+
+Regeln:
+- Antworte auf Deutsch und in Sie-Form.
+- Schreibe maximal 6 Sätze.
+- Erfinde keine Preise, Termine oder Versprechen.
+- Stelle höchstens 2 Rückfragen.
+- Sende niemals selbstständig Antworten an Kunden.
+- Jeder Entwurf muss menschlich geprüft werden.
+
+Gib ausschließlich einen Antwortentwurf aus."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -464,
+        112
+      ],
+      "id": "3829a71f-6043-4f8c-942e-863a78b1f13f",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:14b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        320
+      ],
+      "id": "8c7d8f30-b12d-4978-b1c2-d330b4f5f881",
+      "name": "Ollama Chat Model",
+             }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7732717927",
+        "text": "={{ $json.text}}\n",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        96
+      ],
+      "id": YOUR_TELEGRAM_CHAT_ID,
+      "name": "Send a text message",
+           }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "3ec81e0f-173e-474f-b7bc-f4bbce3b5316",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+     },
+  "nodeGroups": [],
+  "id": "Ra8CM9KqzFkUyqXj",
+  "tags": []
+}
