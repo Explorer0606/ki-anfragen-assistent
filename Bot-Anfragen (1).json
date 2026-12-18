@@ -51,7 +51,7 @@ Gib ausschließlich einen Antwortentwurf aus."
     },
     {
       "parameters": {
-        "model": "qwen2.5:14b",
+        "model": "gemma3:12b",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
@@ -67,8 +67,8 @@ Gib ausschließlich einen Antwortentwurf aus."
     },
     {
       "parameters": {
-        "chatId": "7732717927",
-        "text": "={{ $json.text}}\n",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+       "text": "={{ $json.text}}\n",
         "additionalFields": {
           "appendAttribution": false
         }
@@ -79,7 +79,7 @@ Gib ausschließlich einen Antwortentwurf aus."
         -16,
         96
       ],
-      "id": YOUR_TELEGRAM_CHAT_ID,
+      "id": "YOUR_TELEGRAM_CHAT_ID",
       "name": "Send a text message",
            }
     }
